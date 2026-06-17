@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>{{ title }}</title>
+
+<style>
+
+:root {
+    --bg: #ffffff;
+    --text: #222;
+    --border: #ddd;
+    --link: #0366d6;
+    --sidebar-bg: #fafafa;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg: #111;
+        --text: #ddd;
+        --border: #333;
+        --link: #58a6ff;
+        --sidebar-bg: #181818;
+    }
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, sans-serif;
+    display: flex;
+}
+
+.sidebar {
+    width: 280px;
+    height: 100vh;
+    overflow-y: auto;
+    border-right: 1px solid var(--border);
+    background: var(--sidebar-bg);
+    padding: 1rem;
+}
+
+.content {
+    flex: 1;
+    max-width: 1200px;
+    padding: 2rem;
+}
+
+a {
+    color: var(--link);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+.sidebar ul {
+    list-style: none;
+    padding-left: 1rem;
+}
+
+.sidebar li {
+    margin: .3rem 0;
+}
+
+.active {
+    font-weight: bold;
+}
+
+.breadcrumbs {
+    margin-bottom: 1.5rem;
+    color: #888;
+}
+
+pre {
+    overflow-x: auto;
+}
+
+table {
+    border-collapse: collapse;
+}
+
+th, td {
+    border: 1px solid var(--border);
+    padding: .5rem;
+}
+
+img {
+    max-width: 100%;
+}
+
+.toc {
+    border: 1px solid var(--border);
+    padding: 1rem;
+    margin-bottom: 2rem;
+}
+
+{{ pygments_css }}
+
+</style>
+</head>
+<body>
+
+<div class="sidebar">
+    <h3>Documentation</h3>
+    {{ sidebar|safe }}
+</div>
+
+<div class="content">
+
+<div class="breadcrumbs">
+{{ breadcrumbs|safe }}
+</div>
+
+{% if toc %}
+<div class="toc">
+<strong>Table of Contents</strong>
+{{ toc|safe }}
+</div>
+{% endif %}
+
+{{ content|safe }}
+
+</div>
+
+</body>
+</html>
