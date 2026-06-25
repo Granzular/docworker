@@ -30,7 +30,3 @@ File: {filename}
 Generated: {timestamp}
 --------------------------
 """
-
-# ----------------- SETUP DIRECTORIES -----------------
-os.makedirs(HTML_DIR, exist_ok=True)
-os.makedirs(PDF_DIR, exist_ok=True)

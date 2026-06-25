@@ -5,8 +5,8 @@ from pygments import highlight
 from pygments.lexers import get_lexer_for_filename, TextLexer
 from pygments.formatters import HtmlFormatter
 import argparse
-from printerx.config import *
-from printerx.utils import build_parser
+from .config import *
+from .utils import build_parser
 
 
 # ----------------- FUNCTIONS -----------------
@@ -155,6 +155,10 @@ def main(args):
         return
 
     for file_path in files_to_process:
+        # SETUP DIRECTORIES
+        os.makedirs(HTML_DIR, exist_ok=True)
+        os.makedirs(PDF_DIR, exist_ok=True)
+        # Process files
         process_file(file_path, {})
 
     print("All files processed.")

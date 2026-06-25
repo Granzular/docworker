@@ -1,0 +1,46 @@
+
+[build-system]
+
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+
+[project]
+
+name = "docworker"
+version = "0.0.1"
+authors = [
+   { name="Ayeni Michael", email="ayenimichael92@gmail.com" },
+]
+description = "A tool pack for converting and serving documentation(code, markdown and text)"
+readme = "README.md"
+requires-python = ">=3.12"
+
+
+license = { file = "LICENSE.txt" }
+
+keywords = ["markdown","documentation"]
+
+classifiers = [
+   "Development Status :: 3 - Alpha",
+   "Programming Language :: Python :: 3",
+   "License :: OSI Approved :: MIT License",
+   "Operating System :: OS Independent",
+]
+
+dependencies = ["pygments","flask","markdown"]
+
+
+[project.urls]
+
+Homepage = "https://github.com/Granzular/docworker"
+Issues = "https://github.com/Granzular/docworker/issues"
+
+[project.scripts]
+docworker = "docworker.main:app"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]

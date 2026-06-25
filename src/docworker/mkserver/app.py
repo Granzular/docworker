@@ -33,8 +33,8 @@ from flask import (
     send_file,
 )
 
-from mkserver.utils import *
-from mkserver.config import *
+from .utils import *
+from .config import *
 import argparse
 
 app = Flask(__name__)

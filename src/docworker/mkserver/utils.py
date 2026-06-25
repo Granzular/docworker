@@ -6,7 +6,7 @@ from flask import abort
 from markdown import Markdown
 from pygments.formatters import HtmlFormatter
 
-from mkserver.config import *
+from .config import *
 
 
 ## ARGUMENT PARSER

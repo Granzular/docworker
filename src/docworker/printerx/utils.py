@@ -1,4 +1,4 @@
-from printerx.config import ALLOWED_EXTENSIONS
+from .config import ALLOWED_EXTENSIONS
 
 def build_parser(parser):
     parser.description = f"""
