@@ -6,7 +6,17 @@ from flask import abort
 from markdown import Markdown
 from pygments.formatters import HtmlFormatter
 
-from settings import *
+from mkserver.config import *
+
+
+## ARGUMENT PARSER
+
+def build_parser(parser):
+    parser.add_argument("--dir",help="directory containing markdown",default=".")
+    parser.add_argument("--host",default="127.0.0.1")
+    parser.add_argument("--port",default=5000)
+
+    
 
 
 def get_page_template(name=None):

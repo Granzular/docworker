@@ -33,9 +33,9 @@ from flask import (
     send_file,
 )
 
-from utils import *
-from settings import *
-
+from mkserver.utils import *
+from mkserver.config import *
+import argparse
 
 app = Flask(__name__)
 
@@ -108,19 +108,23 @@ def page(page_path):
         pygments_css=PYGMENTS_CSS,
     )
 
-# ============================================================
-# MAIN
-# ============================================================
 
-if __name__ == "__main__":
 
-    #DOCS_ROOT.mkdir(
-    #   parents=True,
-    #    exist_ok=True,
-    #)
+def main(args):
+    HOST = args.host if args.host else HOST
+    PORT = args.port if args.port else PORT
 
     app.run(
         host=HOST,
         port=PORT,
         debug=DEBUG,
     )
+
+
+if __name__ == "__main__":
+    
+    parser = argparse.ArgumentParser(description="docworker markdown server")
+    build_parser(parser)
+
+    args = parser.parse_args()
+    main(args)
