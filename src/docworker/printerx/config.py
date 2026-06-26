@@ -1,4 +1,6 @@
-import os
+import os,logging
+
+logger = logging.getLogger(__name__)
 
 HTML_DIR = "html_temp"
 PDF_DIR = "pdf_output"
@@ -14,19 +16,6 @@ DPI = 400
 
 WKHTML = "wkhtmltopdf"
 
-# Student info template 
-
-STUDENT_INFO = {
-    "name": "JOHN DOE",
-    "matric": "AAA/00/000",
-    "department": "DEPARTMENT"
-}
-
-HEADER_TEMPLATE = """\
-NAME: {name}
-MATRIC NO: {matric}
-DEPARTMENT: {department}
-File: {filename}
-Generated: {timestamp}
---------------------------
-"""
+ADD_HEADER = False  # if True, a header would be added to the output
+HEADER_TEMPLATE = "" # for loading template
+ADD_TIMESTAMP = False # whether to include a timestamp in the header

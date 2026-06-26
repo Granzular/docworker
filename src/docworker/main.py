@@ -8,8 +8,15 @@ The docworker central utility to manage all apps and services of docworker
 from docworker import mkserver, printerx
 import argparse
 
+__version__ = "v0.0.1-alpha"
+
 def app():
     parser = argparse.ArgumentParser(description="Docworker central utility. In the name of the Emperor...")
+    parser.add_argument(
+        "--version",
+        action="version",
+        version=f"%(prog)s {__version__}"
+    )
     subparsers = parser.add_subparsers(dest="command",required=True)
 
     # commands

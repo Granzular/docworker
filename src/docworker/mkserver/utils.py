@@ -31,7 +31,7 @@ def get_page_template(name=None):
         with open(BASE_DIR / "templates" / name,"r") as fd:
             buff = str(fd.read())
     except FileNotFoundError as err:
-        logger.critical(f"(settings.py): {name} file not found")
+        logger.critical(f"{__file__}: {name} file not found\n BASE_DIR: {BASE_DIR}")
         abort(500)
     return buff
 

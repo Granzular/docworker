@@ -27,14 +27,10 @@ def generate_html(file_path, html_path, student_info):
 
     # Add optional Header Text to file
 
-    if HEADER_TEMPLATE:
-        header_text = HEADER_TEMPLATE.format(
-            name=student_info.get("name", ""),
-            matric=student_info.get("matric", ""),
-            department=student_info.get("department", ""),
-            filename=os.path.basename(file_path),
-            timestamp=datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-        )
+    if ADD_HEADER:
+        header_text = HEADER_TEMPLATE
+        if ADD_TIMESTAMP:
+            header_text += "\n" + datetime.now().strftime("%Y-%m-%d %H:%M:%S")
         buffer += header_text # add header text to buffer
     
     buffer += code
@@ -144,6 +140,27 @@ def clean_up(code):
 # PROGRAM ENTRY #
 
 def main(args):
+
+    if args.extensions:
+        ALLOWED_EXTENSIONS = args.extensions
+    if args.header:
+        global ADD_HEADER
+        global HEADER_TEMPLATE
+        global ADD_TIMESTAMP
+        if args.timestamp:
+            ADD_TIMESTAMP = True
+       
+        ## check file existence
+        try:
+            with open(args.header,'r') as fd:
+                HEADER_TEMPLATE = str(fd.read())
+                ADD_HEADER = True
+        except FileNotFoundError as err:
+            logger.critical(err)
+            logger.critical("header ommitted")
+        except Exception as err:
+            logger.critical(err)
+            logger.critical("header ommitted")
 
     if args.files:
         files_to_process = args.files

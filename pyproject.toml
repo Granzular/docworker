@@ -17,8 +17,6 @@ readme = "README.md"
 requires-python = ">=3.12"
 
 
-license = { file = "LICENSE.txt" }
-
 keywords = ["markdown","documentation"]
 
 classifiers = [
@@ -44,3 +42,6 @@ package-dir = {"" = "src"}
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+docworker = ["**/templates/*.html"]
